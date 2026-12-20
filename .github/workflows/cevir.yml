@@ -1,0 +1,31 @@
+name: cevir
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  cevir:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Sehir paketini indir
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download veri -p xml.tgz && tar -xzf xml.tgz && ls xml
+      - name: Derle
+        run: dotnet build cevir.csproj -c Release -o bin_cevir
+      - name: Cevir ve dogrula
+        run: dotnet bin_cevir/cevir.dll xml rpf
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rpf
+          path: rpf
+          if-no-files-found: warn
+          retention-days: 3
