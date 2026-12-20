@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
   </PropertyGroup>
+  <ItemGroup><Compile Remove="parkur/**" /></ItemGroup>
   <ItemGroup>
     <PackageReference Include="CodeWalker.Core" Version="1.0.3" />
     <PackageReference Include="SharpDX" Version="4.2.0" />
